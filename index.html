@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简单计算器</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f4f4f9; }
+    .calculator { background: #ffffff; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 24px; width: 320px; }
+    .calculator h1 { margin: 0 0 16px; font-size: 20px; text-align: center; }
+    .calculator input, .calculator button { width: 100%; padding: 12px; margin: 8px 0; font-size: 16px; border: 1px solid #ccd0d5; border-radius: 8px; }
+    .calculator button { background: #4a90e2; color: #fff; border: none; cursor: pointer; }
+    .calculator button:hover { background: #3b7ccc; }
+    .result { margin-top: 12px; font-size: 18px; color: #333; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>简单计算器</h1>
+    <input id="expression" type="text" placeholder="输入算式，例如 3+4*2" autofocus>
+    <button id="calculate">计算</button>
+    <button id="clear" style="background:#e74c3c;">清空</button>
+    <div class="result" id="result"></div>
+  </div>
+  <script>
+    const expressionInput = document.getElementById('expression');
+    const resultDiv = document.getElementById('result');
+    document.getElementById('calculate').addEventListener('click', () => {
+      const expr = expressionInput.value.trim();
+      if (!expr) {
+        resultDiv.textContent = '请输入算式。';
+        return;
+      }
+      try {
+        const value = Function('return ' + expr)();
+        if (typeof value === 'number' && Number.isFinite(value)) {
+          resultDiv.textContent = '结果：' + value;
+        } else {
+          resultDiv.textContent = '算式无效，请检查输入。';
+        }
+      } catch (e) {
+        resultDiv.textContent = '算式错误，请输入有效算式。';
+      }
+    });
+    document.getElementById('clear').addEventListener('click', () => {
+      expressionInput.value = '';
+      resultDiv.textContent = '';
+      expressionInput.focus();
+    });
+    expressionInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') document.getElementById('calculate').click();
+    });
+  </script>
+</body>
+</html>
